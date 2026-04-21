@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCare Plus - Book Appointment</title>
+    
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #00d4ff;
+            --secondary: #0099ff;
+            --accent: #6c5ce7;
+            --dark: #0a0e27;
+            --light: #ffffff;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: var(--dark);
+            color: var(--light);
+        }
+        
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #2d1b4e 100%);
+        }
+        
+        .content-wrapper {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(45deg, #00d4ff, #0099ff, #6c5ce7, #ff006e, #00d4ff);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 5s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        /* Navbar */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1.5rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            animation: slideDown 1s ease;
+        }
+        
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+        
+        .nav-link-custom {
+            color: var(--light);
+            margin: 0 1rem;
+            font-weight: 500;
+            position: relative;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .nav-link-custom:hover {
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+        
+        /* Appointment Section */
+        .appointment-section {
+            padding: 100px 0;
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 150px;
+        }
+        
+        .appointment-container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 40px;
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .appointment-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.1), transparent);
+            opacity: 0;
+            animation: bgFloat 8s ease-in-out infinite;
+            z-index: 0;
+        }
+        
+        @keyframes bgFloat {
+            0%, 100% {
+                opacity: 0.05;
+                transform: translate(0, 0);
+            }
+            50% {
+                opacity: 0.15;
+                transform: translate(-30px, -30px);
+            }
+        }
+        
+        .appointment-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .appointment-header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            animation: fadeInDown 0.8s ease;
+        }
+        
+        .appointment-header p {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            animation: fadeInUp 0.8s ease;
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .form-wrapper {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        /* Form Steps */
+        .form-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .form-steps::before {
+            content: '';
+            position: absolute;
+            top: 25px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: rgba(0, 212, 255, 0.2);
+            z-index: 0;
+        }
+        
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+            flex: 1;
+        }
+        
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            transition: all 0.3s ease;
+            color: var(--primary);
+        }
+        
+        .step.active .step-number {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-color: var(--primary);
+            color: var(--dark);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+        }
+        
+        .step.completed .step-number {
+            background: var(--success);
+            border-color: var(--success);
+            color: white;
+        }
+        
+        .step-label {
+            font-size: 0.95rem;
+            font-weight: 600;
+            opacity: 0.7;
+            text-align: center;
+        }
+        
+        .step.active .step-label {
+            color: var(--primary);
+            opacity: 1;
+        }
+        
+        /* Form Group */
+        .form-group {
+            margin-bottom: 2rem;
+            position: relative;
+            animation: fadeInUp 0.6s ease;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .form-label i {
+            font-size: 1.2rem;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            color: var(--light);
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        select.form-control {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2300d4ff' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            padding-right: 40px;
+        }
+        
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        /* Doctor Card Selection */
+        .doctor-selection {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .doctor-choice {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .doctor-choice:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2);
+        }
+        
+        .doctor-choice.selected {
+            background: rgba(0, 212, 255, 0.15);
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+        }
+        
+        .doctor-choice input[type="radio"] {
+            display: none;
+        }
+        
+        .doctor-avatar-small {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1rem;
+        }
+        
+        .doctor-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 0.3rem;
+        }
+        
+        .doctor-specialty-small {
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+        
+        /* Time Slot Selection */
+        .time-slots {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .time-slot {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            position: relative;
+        }
+        
+        .time-slot:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary);
+            box-shadow: 0 8px 20px rgba(0, 212, 255, 0.2);
+        }
+        
+        .time-slot.selected {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-color: var(--primary);
+            color: var(--dark);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+        }
+        
+        .time-slot input[type="radio"] {
+            display: none;
+        }
+        
+        /* Form Buttons */
+        .form-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: space-between;
+            margin-top: 3rem;
+        }
+        
+        .btn {
+            padding: 15px 40px;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--dark);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 20px 50px rgba(0, 212, 255, 0.5);
+        }
+        
+        .btn-primary:active {
+            transform: translateY(-1px) scale(0.98);
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--light);
+            border: 2px solid rgba(0, 212, 255, 0.3);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(0, 212, 255, 0.2);
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        /* Form Steps Content */
+        .step-content {
+            display: none;
+            animation: fadeInUp 0.6s ease;
+        }
+        
+        .step-content.active {
+            display: block;
+        }
+        
+        /* Validation Messages */
+        .form-error {
+            color: var(--danger);
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+        
+        .form-control.error {
+            border-color: var(--danger);
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.3);
+        }
+        
+        .form-control.error ~ .form-error {
+            display: block;
+        }
+        
+        .form-control.success {
+            border-color: var(--success);
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+        }
+        
+        /* Success Message */
+        .success-message {
+            display: none;
+            background: linear-gradient(135deg, var(--success), #0d9488);
+            border: 2px solid var(--success);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            animation: slideDown 0.6s ease;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .success-message.show {
+            display: block;
+        }
+        
+        .success-message h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        .success-message p {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+        }
+        
+        .success-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* Info Box */
+        .info-box {
+            background: rgba(0, 212, 255, 0.1);
+            border-left: 4px solid var(--primary);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .info-box i {
+            color: var(--primary);
+            margin-right: 0.8rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .appointment-container {
+                padding: 2rem 1.5rem;
+            }
+            
+            .appointment-header h1 {
+                font-size: 2rem;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-buttons {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .form-steps {
+                gap: 0.5rem;
+            }
+            
+            .step-label {
+                font-size: 0.75rem;
+                display: none;
+            }
+            
+            .doctor-selection {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .time-slots {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        /*  */
+
+        
+        
+    </style>
+</head>
+<body>
+    <div id="particles-js"></div>
+    
+    <div class="content-wrapper">
+        <!-- Navbar -->
+        <nav class="glass-nav">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <div class="logo gradient-text">
+                            <i class="bi bi-hospital-fill"></i> MediCare+
+                        </div>
+                    </div>
+                    <div class="col-md-6 text-end">
+                        <a href="index.html#home" class="nav-link-custom">Home</a>
+
+                        <a href="index.html#features" class="nav-link-custom">Features</a>
+                        <a href="index.html#services" class="nav-link-custom">Services</a>
+                       <a href="index.html#testimonials" class="nav-link-custom">Doctors</a>
+
+                        <a href="index.html#about" class="nav-link-custom">About</a>
+                        <a href="index.html#contact" class="nav-link-custom">Contact</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        
+        <!-- Appointment Booking Section -->
+        <section class="appointment-section">
+            <div class="container">
+                <div class="appointment-header">
+                    <h1 class="gradient-text">Book Your Appointment</h1>
+                    <p>Schedule a consultation with our expert doctors</p>
+                </div>
+                
+                <div class="appointment-container">
+                    <!-- Success Message -->
+                    <div class="success-message" id="successMessage">
+                        <div class="success-icon">
+                            <i class="bi bi-check-circle-fill"></i>
+                        </div>
+                        <h3>Appointment Booked Successfully!</h3>
+                        <p id="confirmationDetails"></p>
+                        <p style="font-size: 0.9rem; margin-top: 1rem;">We will send you a confirmation email shortly.</p>
+                    </div>
+                    
+                    <div class="form-wrapper" id="formWrapper">
+                        <!-- Form Steps -->
+                        <div class="form-steps">
+                            <div class="step active" id="step1">
+                                <div class="step-number">1</div>
+                                <div class="step-label">Personal Info</div>
+                            </div>
+                            <div class="step" id="step2">
+                                <div class="step-number">2</div>
+                                <div class="step-label">Select Doctor</div>
+                            </div>
+                            <div class="step" id="step3">
+                                <div class="step-number">3</div>
+                                <div class="step-label">Date & Time</div>
+                            </div>
+                            <div class="step" id="step4">
+                                <div class="step-number">4</div>
+                                <div class="step-label">Confirm</div>
+                            </div>
+                        </div>
+                        
+                        <form id="appointmentForm">
+                            <!-- Step 1: Personal Information -->
+                            <div class="step-content active" id="content1">
+                                <div class="info-box">
+                                    <i class="bi bi-info-circle"></i>
+                                    <span>Please provide your personal details to get started.</span>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">
+                                            <i class="bi bi-person-fill"></i> First Name
+                                        </label>
+                                        <input type="text" class="form-control" id="firstName" placeholder="Enter first name" required>
+                                        <div class="form-error">First name is required</div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">
+                                            <i class="bi bi-person-fill"></i> Last Name
+                                        </label>
+                                        <input type="text" class="form-control" id="lastName" placeholder="Enter last name" required>
+                                        <div class="form-error">Last name is required</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">
+                                            <i class="bi bi-envelope-fill"></i> Email Address
+                                        </label>
+                                        <input type="email" class="form-control" id="email" placeholder="Enter email address" required>
+                                        <div class="form-error">Please enter a valid email</div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">
+                                            <i class="bi bi-telephone-fill"></i> Phone Number
+                                        </label>
+                                        <input type="tel" class="form-control" id="phone" placeholder="Enter phone number" required>
+                                        <div class="form-error">Phone number is required</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">
+                                        <i class="bi bi-file-text"></i> Reason for Visit
+                                    </label>
+                                    <textarea class="form-control" id="reason" placeholder="Briefly describe your reason for appointment" required></textarea>
+                                    <div class="form-error">Please provide reason for visit</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Step 2: Select Doctor -->
+                            <div class="step-content" id="content2">
+                                <div class="info-box">
+                                    <i class="bi bi-info-circle"></i>
+                                    <span>Choose your preferred doctor from our specialists.</span>
+                                </div>
+                                
+                                <label class="form-label">
+                                    <i class="bi bi-person-badge"></i> Select Doctor
+                                </label>
+                                
+                                <div class="doctor-selection" id="doctorSelection">
+                                    <label class="doctor-choice">
+                                        <input type="radio" name="doctor" value="Dr. James Wilson" required>
+                                        <div class="doctor-avatar-small">
+                                            <i class="bi bi-heart-pulse-fill"></i>
+                                        </div>
+                                        <div class="doctor-name">Dr. James Wilson</div>
+                                        <div class="doctor-specialty-small">Cardiologist</div>
+                                    </label>
+                                    
+                                    <label class="doctor-choice">
+                                        <input type="radio" name="doctor" value="Dr. Sarah Martinez" required>
+                                        <div class="doctor-avatar-small">
+                                            <i class="bi bi-hospital"></i>
+                                        </div>
+                                        <div class="doctor-name">Dr. Sarah Martinez</div>
+                                        <div class="doctor-specialty-small">Oncologist</div>
+                                    </label>
+                                    
+                                    <label class="doctor-choice">
+                                        <input type="radio" name="doctor" value="Dr. Michael Chen" required>
+                                        <div class="doctor-avatar-small">
+                                            <i class="bi bi-brain"></i>
+                                        </div>
+                                        <div class="doctor-name">Dr. Michael Chen</div>
+                                        <div class="doctor-specialty-small">Neurologist</div>
+                                    </label>
+                                    
+                                    <label class="doctor-choice">
+                                        <input type="radio" name="doctor" value="Dr. Emily Rodriguez" required>
+                                        <div class="doctor-avatar-small">
+                                            <i class="bi bi-bone"></i>
+                                        </div>
+                                        <div class="doctor-name">Dr. Emily Rodriguez</div>
+                                        <div class="doctor-specialty-small">Orthopedic</div>
+                                    </label>
+                                    
+                                    <label class="doctor-choice">
+                                        <input type="radio" name="doctor" value="Dr. Robert Johnson" required>
+                                        <div class="doctor-avatar-small">
+                                            <i class="bi bi-heart-pulse-fill"></i>
+                                        </div>
+                                        <div class="doctor-name">Dr. Robert Johnson</div>
+                                        <div class="doctor-specialty-small">Cardiac Surgeon</div>
+                                    </label>
+                                    
+                                    <label class="doctor-choice">
+                                        <input type="radio" name="doctor" value="Dr. Lisa Anderson" required>
+                                        <div class="doctor-avatar-small">
+                                            <i class="bi bi-brain"></i>
+                                        </div>
+                                        <div class="doctor-name">Dr. Lisa Anderson</div>
+                                        <div class="doctor-specialty-small">Neurosurgeon</div>
+                                    </label>
+                                </div>
+                                <div class="form-error" id="doctorError">Please select a doctor</div>
+                            </div>
+                            
+                            <!-- Step 3: Date & Time -->
+                            <div class="step-content" id="content3">
+                                <div class="info-box">
+                                    <i class="bi bi-info-circle"></i>
+                                    <span>Select your preferred date and time for the appointment.</span>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">
+                                            <i class="bi bi-calendar-fill"></i> Appointment Date
+                                        </label>
+                                        <input type="date" class="form-control" id="appointmentDate" required>
+                                        <div class="form-error">Please select a date</div>
+                                    </div>
+                                </div>
+                                
+                                <label class="form-label">
+                                    <i class="bi bi-clock-fill"></i> Appointment Time
+                                </label>
+                                
+                                <div class="time-slots" id="timeSlots">
+                                    <label class="time-slot">
+                                        <input type="radio" name="time" value="09:00 AM" required>
+                                        <span>09:00 AM</span>
+                                    </label>
+                                    <label class="time-slot">
+                                        <input type="radio" name="time" value="10:00 AM" required>
+                                        <span>10:00 AM</span>
+                                    </label>
+                                    <label class="time-slot">
+                                        <input type="radio" name="time" value="11:00 AM" required>
+                                        <span>11:00 AM</span>
+                                    </label>
+                                    <label class="time-slot">
+                                        <input type="radio" name="time" value="02:00 PM" required>
+                                        <span>02:00 PM</span>
+                                    </label>
+                                    <label class="time-slot">
+                                        <input type="radio" name="time" value="03:00 PM" required>
+                                        <span>03:00 PM</span>
+                                    </label>
+                                    <label class="time-slot">
+                                        <input type="radio" name="time" value="04:00 PM" required>
+                                        <span>04:00 PM</span>
+                                    </label>
+                                </div>
+                                <div class="form-error" id="timeError">Please select a time</div>
+                                
+                                <div class="form-group" style="margin-top: 2rem;">
+                                    <label class="form-label">
+                                        <i class="bi bi-building"></i> Appointment Type
+                                    </label>
+                                    <select class="form-control" id="appointmentType" required>
+                                        <option value="">Select appointment type</option>
+                                        <option value="In-person Visit">In-person Visit</option>
+                                        <option value="Telemedicine">Telemedicine (Video Call)</option>
+                                        <option value="Phone Consultation">Phone Consultation</option>
+                                    </select>
+                                    <div class="form-error">Please select appointment type</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Step 4: Confirmation -->
+                            <div class="step-content" id="content4">
+                                <div class="info-box">
+                                    <i class="bi bi-info-circle"></i>
+                                    <span>Please review your appointment details below.</span>
+                                </div>
+                                
+                                <div style="background: rgba(0, 212, 255, 0.1); border-radius: 15px; padding: 2rem; position: relative; z-index: 2;">
+                                    <h4 style="color: var(--primary); margin-bottom: 1.5rem; font-size: 1.2rem;">
+                                        <i class="bi bi-check-circle"></i> Appointment Summary
+                                    </h4>
+                                    
+                                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
+                                        <div>
+                                            <p style="opacity: 0.7; font-size: 0.9rem; margin-bottom: 0.3rem;">
+                                                <i class="bi bi-person"></i> Patient Name
+                                            </p>
+                                            <p style="font-weight: 600; font-size: 1.05rem;" id="summaryName">-</p>
+                                        </div>
+                                        
+                                        <div>
+                                            <p style="opacity: 0.7; font-size: 0.9rem; margin-bottom: 0.3rem;">
+                                                <i class="bi bi-person-badge"></i> Doctor
+                                            </p>
+                                            <p style="font-weight: 600; font-size: 1.05rem;" id="summaryDoctor">-</p>
+                                        </div>
+                                        
+                                        <div>
+                                            <p style="opacity: 0.7; font-size: 0.9rem; margin-bottom: 0.3rem;">
+                                                <i class="bi bi-calendar-fill"></i> Date
+                                            </p>
+                                            <p style="font-weight: 600; font-size: 1.05rem;" id="summaryDate">-</p>
+                                        </div>
+                                        
+                                        <div>
+                                            <p style="opacity: 0.7; font-size: 0.9rem; margin-bottom: 0.3rem;">
+                                                <i class="bi bi-clock-fill"></i> Time
+                                            </p>
+                                            <p style="font-weight: 600; font-size: 1.05rem;" id="summaryTime">-</p>
+                                        </div>
+                                        
+                                        <div>
+                                            <p style="opacity: 0.7; font-size: 0.9rem; margin-bottom: 0.3rem;">
+                                                <i class="bi bi-envelope"></i> Email
+                                            </p>
+                                            <p style="font-weight: 600; font-size: 1.05rem;" id="summaryEmail">-</p>
+                                        </div>
+                                        
+                                        <div>
+                                            <p style="opacity: 0.7; font-size: 0.9rem; margin-bottom: 0.3rem;">
+                                                <i class="bi bi-telephone"></i> Phone
+                                            </p>
+                                            <p style="font-weight: 600; font-size: 1.05rem;" id="summaryPhone">-</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(0, 212, 255, 0.2);">
+                                        <p style="opacity: 0.7; font-size: 0.9rem; margin-bottom: 0.3rem;">
+                                            <i class="bi bi-file-text"></i> Appointment Type
+                                        </p>
+                                        <p style="font-weight: 600; font-size: 1.05rem;" id="summaryType">-</p>
+                                    </div>
+                                </div>
+                                
+                                <div style="margin-top: 2rem; padding: 1.5rem; background: rgba(255, 193, 7, 0.1); border-left: 4px solid var(--warning); border-radius: 10px; position: relative; z-index: 2;">
+                                    <i class="bi bi-exclamation-circle" style="color: var(--warning);"></i>
+                                    <span style="opacity: 0.9;"> By confirming, you agree to our appointment policies and cancellation terms.</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Form Buttons -->
+                            <div class="form-buttons">
+                                <button type="button" class="btn btn-secondary" id="prevBtn" style="display: none;" onclick="changeStep(-1)">
+                                    <i class="bi bi-arrow-left me-2"></i> Previous
+                                </button>
+                                <button type="button" class="btn btn-primary" id="nextBtn" onclick="changeStep(1)">
+                                    Next <i class="bi bi-arrow-right ms-2"></i>
+                                </button>
+                                <button type="submit" class="btn btn-primary" id="submitBtn" style="display: none;">
+                                    <i class="bi bi-check-circle me-2"></i> Confirm Appointment
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Particles.js -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Particles.js Configuration
+        particlesJS('particles-js', {
+            particles: {
+                number: {
+                    value: 80,
+                    density: {
+                        enable: true,
+                        value_area: 800
+                    }
+                },
+                color: {
+                    value: '#00d4ff'
+                },
+                shape: {
+                    type: 'circle'
+                },
+                opacity: {
+                    value: 0.5,
+                    random: false
+                },
+                size: {
+                    value: 3,
+                    random: true
+                },
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: '#00d4ff',
+                    opacity: 0.4,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 2,
+                    direction: 'none',
+                    random: false,
+                    straight: false,
+                    out_mode: 'out',
+                    bounce: false
+                }
+            },
+            interactivity: {
+                detect_on: 'canvas',
+                events: {
+                    onhover: {
+                        enable: true,
+                        mode: 'grab'
+                    },
+                    onclick: {
+                        enable: true,
+                        mode: 'push'
+                    },
+                    resize: true
+                },
+                modes: {
+                    grab: {
+                        distance: 140,
+                        line_linked: {
+                            opacity: 1
+                        }
+                    },
+                    push: {
+                        particles_nb: 4
+                    }
+                }
+            },
+            retina_detect: true
+        });
+        
+        let currentStep = 1;
+        const totalSteps = 4;
+        
+        // Change Step Function
+        function changeStep(n) {
+            if (n > 0) {
+                if (!validateStep(currentStep)) {
+                    return;
+                }
+            }
+            
+            currentStep += n;
+            
+            if (currentStep > totalSteps) {
+                currentStep = totalSteps;
+            }
+            if (currentStep < 1) {
+                currentStep = 1;
+            }
+            
+            showStep(currentStep);
+        }
+        
+        // Show Step Function
+        function showStep(n) {
+            const contents = document.querySelectorAll('.step-content');
+            const steps = document.querySelectorAll('.step');
+            
+            contents.forEach(content => content.classList.remove('active'));
+            steps.forEach(step => step.classList.remove('active'));
+            
+            document.getElementById('content' + n).classList.add('active');
+            document.getElementById('step' + n).classList.add('active');
+            
+            // Mark previous steps as completed
+            for (let i = 1; i < n; i++) {
+                document.getElementById('step' + i).classList.add('completed');
+            }
+            
+            // Update buttons
+            document.getElementById('prevBtn').style.display = n > 1 ? 'block' : 'none';
+            document.getElementById('nextBtn').style.display = n < totalSteps ? 'block' : 'none';
+            document.getElementById('submitBtn').style.display = n === totalSteps ? 'block' : 'none';
+            
+            // Update summary on step 4
+            if (n === totalSteps) {
+                updateSummary();
+            }
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // Validate Step Function
+        function validateStep(step) {
+            const inputs = document.getElementById('content' + step).querySelectorAll('[required]');
+            let isValid = true;
+            
+            inputs.forEach(input => {
+                if (!input.value) {
+                    input.classList.add('error');
+                    isValid = false;
+                } else {
+                    input.classList.remove('error');
+                }
+                
+                // Specific validations
+                if (input.type === 'email' && input.value && !input.value.includes('@')) {
+                    input.classList.add('error');
+                    isValid = false;
+                }
+                
+                if (input.type === 'tel' && input.value && !/^\d{10}|^\+\d{12}/.test(input.value.replace(/\D/g, ''))) {
+                    input.classList.add('error');
+                    isValid = false;
+                }
+            });
+            
+            return isValid;
+        }
+        
+        // Update Summary Function
+        function updateSummary() {
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const doctor = document.querySelector('input[name="doctor"]:checked')?.value || '-';
+            const date = document.getElementById('appointmentDate').value;
+            const time = document.querySelector('input[name="time"]:checked')?.value || '-';
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const type = document.getElementById('appointmentType').value;
+            
+            document.getElementById('summaryName').textContent = firstName + ' ' + lastName;
+            document.getElementById('summaryDoctor').textContent = doctor;
+            document.getElementById('summaryDate').textContent = new Date(date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+            document.getElementById('summaryTime').textContent = time;
+            document.getElementById('summaryEmail').textContent = email;
+            document.getElementById('summaryPhone').textContent = phone;
+            document.getElementById('summaryType').textContent = type;
+        }
+        
+        // Doctor Selection
+        document.querySelectorAll('input[name="doctor"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                document.querySelectorAll('.doctor-choice').forEach(choice => {
+                    choice.classList.remove('selected');
+                });
+                this.parentElement.classList.add('selected');
+                document.getElementById('doctorError').style.display = 'none';
+            });
+        });
+        
+        // Time Slot Selection
+        document.querySelectorAll('input[name="time"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                document.querySelectorAll('.time-slot').forEach(slot => {
+                    slot.classList.remove('selected');
+                });
+                this.parentElement.classList.add('selected');
+                document.getElementById('timeError').style.display = 'none';
+            });
+        });
+        
+        // Form Submission
+        document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const doctor = document.querySelector('input[name="doctor"]:checked').value;
+            const date = document.getElementById('appointmentDate').value;
+            const time = document.querySelector('input[name="time"]:checked').value;
+            
+            document.getElementById('formWrapper').style.display = 'none';
+            document.getElementById('successMessage').classList.add('show');
+            
+            document.getElementById('confirmationDetails').textContent = `Your appointment with ${doctor} has been scheduled for ${new Date(date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })} at ${time}.`;
+            
+            // Optional: Reset form after some time
+            setTimeout(() => {
+                this.reset();
+                currentStep = 1;
+                showStep(1);
+                document.getElementById('formWrapper').style.display = 'block';
+                document.getElementById('successMessage').classList.remove('show');
+            }, 5000);
+        });
+        
+        // Set minimum date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('appointmentDate').setAttribute('min', today);
+        
+        // Initialize
+        showStep(currentStep);
+    </script>
+</body>
+</html>
+
+<!-- code for book appoinment -->
